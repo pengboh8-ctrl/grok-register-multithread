@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>GROK 注册控制台</title>
+<link rel="preconnect" href="https://example.com">
+<link rel="preconnect" href="https://example.com" crossorigin>
+<link href="https://example.com" rel="stylesheet">
+<style>
+  :root{
+    /* —— Atelier 简约工坊主题 —— */
+    --paper:#f7f4ed;
+    --paper-2:#efebe0;
+    --ink:#1a1a18;
+    --ink-2:#2a2a26;
+    --steel:#6b685f;
+    --steel-2:#9a968a;
+    --line:#d8d3c4;
+    --rust:#c8351a;
+    --amber:#d98324;
+    --ok:#2f6b2f;
+    --log-bg:#1a1a18;
+    --log-fg:#d8d3c4;
+    --log-dim:#9a968a;
+    --font-display:"Bricolage Grotesque","Noto Sans SC",sans-serif;
+    --font-body:"IBM Plex Sans","Noto Sans SC",sans-serif;
+    --font-mono:"IBM Plex Mono","Noto Sans SC",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--font-body);
+    background:var(--paper);
+    color:var(--ink);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+  }
+  .console{max-width:1240px;margin:0 auto;padding:0 20px 64px;position:relative;z-index:2}
+
+  /* top bar */
+  .topbar{
+    display:flex;align-items:stretch;
+    border:1px solid var(--ink);border-bottom:0;
+    background:var(--ink);color:var(--paper);
+  }
+  .topbar .brand{display:flex;align-items:center;gap:14px;padding:14px 18px;flex:1}
+  .mark{
+    width:38px;height:38px;border:1px solid var(--paper);display:grid;place-items:center;
+    font-family:var(--font-display);font-weight:800;font-size:20px;
+    background:var(--rust);color:var(--paper);letter-spacing:-1px;
+  }
+  .brand h1{
+    margin:0;font-family:var(--font-display);font-weight:800;
+    font-size:24px;letter-spacing:-.5px;line-height:1;
+  }
+  .brand h1 .slash{color:var(--rust)}
+  .brand .sub{font-family:var(--font-mono);font-size:11px;color:#9a968a;margin-top:4px;letter-spacing:.5px}
+  .topbar .meta{display:flex;align-items:center;gap:0;border-left:1px solid var(--paper)}
+  .meta-cell{
+    padding:0 16px;display:flex;flex-direction:column;justify-content:center;
+    border-right:1px solid var(--paper);min-height:66px;
+  }
+  .meta-cell:last-child{border-right:0}
+  .meta-cell .k{font-family:var(--font-mono);font-size:9.5px;color:#7a776d;letter-spacing:1px;text-transform:uppercase}
+  .meta-cell .v{font-family:var(--font-mono);font-size:13px;color:var(--paper);font-weight:500;margin-top:2px}
+  .meta-cell .v.live{color:var(--amber)}
+  .meta-cell .v.live::before{content:"●";margin-right:5px;animation:blink 1.4s steps(2) infinite}
+  @keyframes blink{50%{opacity:.25}}
+
+  /* downloads strip */
+  .dlstrip{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    border:1px solid var(--ink);border-bottom:0;background:var(--paper-2);
+  }
+  .dlbtn{
+    border:0;border-right:1px solid var(--ink);background:transparent;
+    padding:14px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;
+    font-family:inherit;color:var(--ink);text-align:left;transition:background .12s;
+    position:relative;
+  }
+  .dlbtn:last-child{border-right:0}
+  .dlbtn:hover{background:var(--ink);color:var(--paper)}
+  .dlbtn:hover .dl-ico{background:var(--rust);border-color:var(--paper);color:var(--paper)}
+  .dlbtn:hover .dl-arrow{transform:translate(2px,2px)}
+  .dl-ico{
+    width:40px;height:40px;border:1px solid var(--ink);display:grid;place-items:center;
+    font-family:var(--font-mono);font-weight:600;font-size:13px;
+    background:var(--paper);flex-shrink:0;transition:all .12s;
+  }
+  .dlbtn .dl-body{display:flex;flex-direction:column;gap:2px}
+  .dlbtn .dl-name{font-family:var(--font-display);font-weight:700;font-size:15px;letter-spacing:-.2px}
+  .dlbtn .dl-fmt{font-family:var(--font-mono);font-size:10.5px;color:var(--steel)}
+  .dlbtn:hover .dl-fmt{color:#bdb9ad}
+  .dl-arrow{margin-left:auto;font-family:var(--font-mono);font-size:18px;transition:transform .15s}
+
+  /* stats dashboard */
+  .dash{
+    display:grid;grid-template-columns:repeat(6,1fr);
+    border:1px solid var(--ink);border-bottom:0;background:var(--paper);
+  }
+  .stat{
+    border-right:1px solid var(--ink);padding:16px 16px 18px;position:relative;
+    background:var(--paper);
+  }
+  .stat:last-child{border-right:0}
+  .stat .k{
+    font-family:var(--font-body);font-size:11px;color:var(--steel);
+    letter-spacing:.3px;
+  }
+  .stat .v{
+    font-family:var(--font-display);font-weight:700;font-size:30px;
+    line-height:1;margin-top:10px;letter-spacing:-1px;color:var(--ink);
+  }
+  .stat .v.sm{font-size:16px}
+  .stat .v.rust{color:var(--rust)}
+  .stat .v.ok{color:var(--ok)}
+  .stat .bar{height:3px;background:var(--line);margin-top:10px;position:relative;overflow:hidden}
+  .stat .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--rust);display:block}
+  .stat .led{display:inline-block;width:7px;height:7px;background:var(--steel-2);margin-right:6px;vertical-align:middle}
+  .stat .led.run{background:var(--ok);box-shadow:0 0 0 2px rgba(47,107,47,.15);animation:pulse 1.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+  /* section panel */
+  .panel{border:1px solid var(--ink);background:var(--paper);margin-top:0;position:relative}
+  .panel + .panel{margin-top:-1px}
+  .phead{
+    display:flex;align-items:center;gap:12px;padding:12px 16px;
+    border-bottom:1px solid var(--line);background:var(--paper);color:var(--ink);
+  }
+  .phead .tag{
+    font-family:var(--font-mono);font-size:10px;font-weight:600;
+    background:var(--ink);color:var(--paper);padding:3px 7px;letter-spacing:1px;
+  }
+  .phead h2{
+    margin:0;font-family:var(--font-display);font-weight:600;
+    font-size:16px;letter-spacing:-.2px;
+  }
+  .pbody{padding:22px 20px}
+
+  /* form controls */
+  .row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+  label.fld{display:flex;flex-direction:column;gap:6px;font-family:var(--font-body);font-size:11.5px;color:var(--steel);letter-spacing:0}
+  label.fld .lab{display:flex;align-items:center;gap:6px}
+  label.fld .lab b{color:var(--ink);font-weight:600}
+  input,select{
+    background:var(--paper);border:1px solid var(--line);color:var(--ink);
+    padding:10px 12px;min-width:150px;font-size:13px;font-family:var(--font-mono);
+    border-radius:2px;appearance:none;outline:none;
+  }
+  input:focus,select:focus{border-color:var(--ink)}
+  select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+  input[type=number]{font-weight:500}
+  input[type=checkbox]{width:16px;height:16px;min-width:0;accent-color:var(--rust)}
+  .chk-row{display:flex;align-items:center;gap:8px;font-family:var(--font-body);font-size:12px;color:var(--ink);padding-bottom:8px}
+
+  /* buttons */
+  .btn{
+    border:1px solid var(--ink);background:var(--paper);color:var(--ink);
+    padding:10px 16px;font-family:var(--font-body);font-size:12.5px;font-weight:500;
+    cursor:pointer;border-radius:2px;
+    display:inline-flex;align-items:center;gap:8px;transition:all .12s;
+  }
+  .btn:hover{background:var(--ink);color:var(--paper)}
+  .btn:active{transform:translateY(1px)}
+  .btn.go{background:var(--rust);color:var(--paper);border-color:var(--ink)}
+  .btn.go:hover{background:var(--ink)}
+  .btn.stop{background:var(--ink);color:var(--paper)}
+  .btn.stop:hover{background:var(--rust)}
+  .btn.ghost{border-color:var(--line)}
+  .btn.ghost:hover{background:var(--paper-2);color:var(--ink);border-color:var(--ink)}
+  .btn.sm{padding:7px 11px;font-size:11.5px}
+
+  .hint{
+    font-family:var(--font-body);font-size:12px;color:var(--steel);
+    border-left:2px solid var(--ink);background:transparent;
+    padding:6px 14px;margin:12px 0;line-height:1.7;
+  }
+  .hint code{background:var(--paper-2);color:var(--ink);padding:1px 5px;font-family:var(--font-mono);font-size:11px}
+
+  /* mail boxes */
+  .mailbox{display:none;margin-top:14px;border:1px solid var(--line);padding:14px;background:var(--paper)}
+  .mailbox.show{display:block}
+
+  /* log console */
+  .logwrap{position:relative}
+  .log{
+    height:300px;overflow:auto;background:var(--log-bg);color:var(--log-fg);
+    font-family:var(--font-mono);font-size:12px;line-height:1.7;
+    padding:16px 18px;white-space:pre-wrap;border:1px solid var(--ink);
+    border-top:0;
+  }
+  .log::-webkit-scrollbar{width:10px}
+  .log::-webkit-scrollbar-track{background:var(--ink-2)}
+  .log::-webkit-scrollbar-thumb{background:var(--steel-2)}
+  .log .ts{color:var(--log-dim)}
+  .log .ok{color:#7cc77c}
+  .log .err{color:#ff6b5b}
+  .log .warn{color:var(--amber)}
+  .log .dim{color:var(--log-dim)}
+  .log .rst{color:var(--rust)}
+
+  /* file table */
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--paper)}
+  .toolbar .ttl{font-family:var(--font-display);font-weight:700;font-size:14px;margin-right:auto}
+  table{width:100%;border-collapse:collapse}
+  thead th{
+    font-family:var(--font-body);font-size:11px;font-weight:500;
+    text-align:left;padding:10px 14px;background:var(--paper);color:var(--steel);
+    border-bottom:1px solid var(--ink);
+  }
+  tbody td{padding:11px 14px;border-bottom:1px solid var(--line);font-size:12.5px;vertical-align:middle}
+  tbody tr:hover{background:var(--paper-2)}
+  .mono{font-family:var(--font-mono);word-break:break-all}
+  .pill{
+    display:inline-block;padding:2px 8px;border:1px solid var(--line);
+    font-family:var(--font-mono);font-size:11px;font-weight:500;
+    color:var(--ink);
+  }
+  .td-time{font-family:var(--font-mono);font-size:11px;color:var(--steel)}
+  .td-act{display:flex;gap:6px}
+
+  /* toast */
+  .toast{
+    position:fixed;right:24px;bottom:24px;background:var(--ink);color:var(--paper);
+    border:1px solid var(--ink);padding:12px 18px;font-family:var(--font-body);
+    font-size:12px;z-index:50;
+    transform:translateY(20px);opacity:0;pointer-events:none;transition:all .2s;
+  }
+  .toast.show{transform:translateY(0);opacity:1}
+
+  /* footer */
+  .stamp{
+    margin-top:24px;display:flex;justify-content:space-between;align-items:center;
+    font-family:var(--font-mono);font-size:10px;color:var(--steel);
+    border-top:1px solid var(--line);padding-top:12px;
+  }
+  .stamp .seal{
+    border:1px solid var(--ink);color:var(--ink);padding:3px 9px;font-weight:500;
+  }
+
+  /* staggered load */
+  .reveal{opacity:0;transform:translateY(8px);animation:rv .5s ease forwards}
+  @keyframes rv{to{opacity:1;transform:none}}
+  .d1{animation-delay:.05s}.d2{animation-delay:.12s}.d3{animation-delay:.19s}
+  .d4{animation-delay:.26s}.d5{animation-delay:.33s}.d6{animation-delay:.40s}
+  .d7{animation-delay:.47s}
+
+  @media(max-width:900px){
+    .dash{grid-template-columns:repeat(3,1fr)}
+    .stat:nth-child(3){border-right:0}
+    .dlstrip{grid-template-columns:1fr}
+    .dlbtn{border-right:0;border-bottom:1px solid var(--ink)}
+    .meta-cell{display:none}
+    .meta-cell:last-child{display:flex}
+  }
+</style>
+</head>
+<body>
+
+<div class="console">
+
+  <!-- TOP BAR -->
+  <div class="topbar reveal d1">
+    <div class="brand">
+      <div class="mark">G</div>
+      <div>
+        <h1>GROK<span class="slash">//</span>注册控制台</h1>
+        <div class="sub">v1.4.0 · 本机代理 Clash 7897</div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="meta-cell"><span class="k">引擎</span><span class="v">Chromium</span></div>
+      <div class="meta-cell"><span class="k">代理</span><span class="v">127.0.0.1:7897</span></div>
+      <div class="meta-cell"><span class="k">状态</span><span class="v live">运行中</span></div>
+    </div>
+  </div>
+
+  <!-- DOWNLOAD STRIP -->
+  <div class="dlstrip reveal d2">
+    <button class="dlbtn" onclick="toast('SSO TXT 导出')">
+      <div class="dl-ico">01</div>
+      <div class="dl-body">
+        <span class="dl-name">SSO 账号包</span>
+        <span class="dl-fmt">email----password----sso · TXT</span>
+      </div>
+      <span class="dl-arrow">↓</span>
+    </button>
+    <button class="dlbtn" onclick="toast('CPA JSON 导出')">
+      <div class="dl-ico">02</div>
+      <div class="dl-body">
+        <span class="dl-name">CPA 凭证</span>
+        <span class="dl-fmt">xai-*.json · OAuth · CLIProxyAPI</span>
+      </div>
+      <span class="dl-arrow">↓</span>
+    </button>
+    <button class="dlbtn" onclick="toast('Sub2 导入包导出')">
+      <div class="dl-ico">03</div>
+      <div class="dl-body">
+        <span class="dl-name">Sub2 导入包</span>
+        <span class="dl-fmt">sub2api-data · grok-*.json + all.json</span>
+      </div>
+      <span class="dl-arrow">↓</span>
+    </button>
+  </div>
+
+  <!-- STATS DASHBOARD -->
+  <div class="dash reveal d3">
+    <div class="stat">
+      <div class="k">文件数</div>
+      <div class="v">12</div>
+    </div>
+    <div class="stat">
+      <div class="k">SSO 账号</div>
+      <div class="v">37</div>
+      <div class="bar"><i style="width:74%"></i></div>
+    </div>
+    <div class="stat">
+      <div class="k">已转 CPA</div>
+      <div class="v ok">29</div>
+    </div>
+    <div class="stat">
+      <div class="k">CPA 队列</div>
+      <div class="v sm">8 / 0 / 0</div>
+    </div>
+    <div class="stat">
+      <div class="k">任务</div>
+      <div class="v sm"><span class="led run"></span>进行中</div>
+    </div>
+    <div class="stat">
+      <div class="k">注册成功 / 失败</div>
+      <div class="v sm">3 <span style="color:var(--steel-2)">/</span> <span class="rust">1</span></div>
+    </div>
+  </div>
+
+  <!-- REGISTER PANEL -->
+  <div class="panel reveal d4">
+    <div class="phead">
+      <span class="tag">A·01</span>
+      <h2>注册引擎</h2>
+    </div>
+    <div class="pbody">
+      <div class="row">
+        <label class="fld">
+          <span class="lab"><b>轮数</b></span>
+          <input type="number" id="count" min="1" max="500" value="1"/>
+        </label>
+        <label class="fld">
+          <span class="lab"><b>浏览器引擎</b></span>
+          <select id="browser_engine">
+            <option value="chromium">Chromium 有头（默认）</option>
+            <option value="camoufox">Camoufox 无头（反检测）</option>
+          </select>
+        </label>
+        <button class="btn go" onclick="toast('开始注册')">▶ 开始注册</button>
+        <button class="btn stop" onclick="toast('已停止')">■ 停止</button>
+        <button class="btn ghost" onclick="toast('补转 CPA 队列')">⟳ 补转 CPA</button>
+      </div>
+      <div class="hint">代理走本机 Clash · 注册成功后自动转 CPA · 节点优先 <code>日本</code> 成功率更高</div>
+    </div>
+  </div>
+
+  <!-- UPLOAD PANEL -->
+  <div class="panel reveal d4">
+    <div class="phead">
+      <span class="tag">A·02</span>
+      <h2>SSO 续期上传</h2>
+    </div>
+    <div class="pbody">
+      <div class="hint">支持 <code>email----password----sso</code> / <code>email----sso</code> / 纯 SSO。上传会整批替换当前工作区（旧数据归档到 <code>data/archive/</code>）。</div>
+      <div class="row">
+        <label class="fld" style="flex:2">
+          <span class="lab"><b>SSO 文件</b></span>
+          <input type="file" id="sso_upload_file" accept=".txt,.json,text/plain,application/json"/>
+        </label>
+        <button class="btn" onclick="toast('上传并转换')">⬆ 上传并转换</button>
+      </div>
+      <div class="hint">当前模式：注册 · 未上传批次</div>
+    </div>
+  </div>
+
+  <!-- MAIL PANEL -->
+  <div class="panel reveal d5">
+    <div class="phead">
+      <span class="tag">B·01</span>
+      <h2>邮箱服务</h2>
+    </div>
+    <div class="pbody">
+      <div class="row">
+        <label class="fld">
+          <span class="lab"><b>邮箱源</b></span>
+          <select id="email_provider" onchange="onEmailProviderChange()">
+            <optgroup label="自建">
+              <option value="cfworker">CF Worker</option>
+              <option value="moemail">MoeMail</option>
+              <option value="freemail">Freemail</option>
+              <option value="opentrashmail">OpenTrashMail</option>
+            </optgroup>
+            <optgroup label="付费">
+              <option value="maliapi">MaliAPI (YYDS)</option>
+              <option value="luckmail">LuckMail</option>
+              <option value="skymail">SkyMail</option>
+              <option value="cloudmail">CloudMail</option>
+              <option value="laoudo">Laoudo</option>
+            </optgroup>
+          </select>
+        </label>
+        <label class="chk-row">
+          <input type="checkbox" id="email_failover" checked/> 失败时自动换源
+        </label>
+        <button class="btn go" onclick="toast('邮箱设置已保存')">💾 保存邮箱设置</button>
+      </div>
+
+      <div id="box_cfworker" class="mailbox show">
+        <div class="row">
+          <label class="fld" style="flex:2">
+            <span class="lab"><b>API URL</b></span>
+            <input type="text" id="cfworker_api_url" placeholder="https://example.com"/>
+          </label>
+          <label class="fld">
+            <span class="lab"><b>管理员令牌</b></span>
+            <input type="password" id="cfworker_admin_token" placeholder="管理员密钥"/>
+          </label>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <label class="fld"><span class="lab"><b>域名</b></span><input type="text" id="cfworker_domain" placeholder="example.com"/></label>
+          <label class="fld"><span class="lab"><b>站点密码</b></span><input type="password" id="cfworker_custom_auth" placeholder="可选"/></label>
+          <label class="fld"><span class="lab"><b>子域名</b></span><input type="text" id="cfworker_subdomain" placeholder="可选"/></label>
+        </div>
+      </div>
+
+      <div id="box_moemail" class="mailbox">
+        <div class="row">
+          <label class="fld" style="flex:2"><span class="lab"><b>API URL</b></span><input type="text" placeholder="https://example.com"/></label>
+          <label class="fld"><span class="lab"><b>API Key</b></span><input type="password" placeholder="可选"/></label>
+        </div>
+      </div>
+
+      <div id="box_maliapi" class="mailbox">
+        <div class="row">
+          <label class="fld" style="flex:2"><span class="lab"><b>API URL</b></span><input type="text" placeholder="https://example.com"/></label>
+          <label class="fld"><span class="lab"><b>API Key</b></span><input type="password"/></label>
+          <label class="fld"><span class="lab"><b>域名</b></span><input type="text" placeholder="可选"/></label>
+        </div>
+      </div>
+
+      <div id="box_luckmail" class="mailbox">
+        <div class="row">
+          <label class="fld" style="flex:2"><span class="lab"><b>平台地址</b></span><input type="text" placeholder="https://example.com"/></label>
+          <label class="fld"><span class="lab"><b>API Key</b></span><input type="password"/></label>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <label class="fld"><span class="lab"><b>项目代码</b></span><input type="text" placeholder="grok"/></label>
+          <label class="fld"><span class="lab"><b>域名</b></span><input type="text" placeholder="可选"/></label>
+        </div>
+      </div>
+
+      <div id="box_freemail" class="mailbox">
+        <div class="row">
+          <label class="fld" style="flex:2"><span class="lab"><b>API URL</b></span><input type="text"/></label>
+          <label class="fld"><span class="lab"><b>管理员令牌</b></span><input type="password"/></label>
+          <label class="fld"><span class="lab"><b>域名</b></span><input type="text"/></label>
+        </div>
+      </div>
+
+      <div id="box_opentrashmail" class="mailbox">
+        <div class="row">
+          <label class="fld" style="flex:2"><span class="lab"><b>API URL</b></span><input type="text"/></label>
+          <label class="fld"><span class="lab"><b>域名</b></span><input type="text"/></label>
+          <label class="fld"><span class="lab"><b>密码</b></span><input type="password"/></label>
+        </div>
+      </div>
+
+      <div id="box_skymail" class="mailbox">
+        <div class="row">
+          <label class="fld" style="flex:2"><span class="lab"><b>API 地址</b></span><input type="text" placeholder="https://example.com"/></label>
+          <label class="fld"><span class="lab"><b>令牌</b></span><input type="password"/></label>
+          <label class="fld"><span class="lab"><b>域名</b></span><input type="text"/></label>
+        </div>
+      </div>
+
+      <div id="box_cloudmail" class="mailbox">
+        <div class="row">
+          <label class="fld" style="flex:2"><span class="lab"><b>API 地址</b></span><input type="text"/></label>
+          <label class="fld"><span class="lab"><b>管理员邮箱</b></span><input type="text"/></label>
+          <label class="fld"><span class="lab"><b>管理员密码</b></span><input type="password"/></label>
+        </div>
+        <div class="row" style="margin-top:10px"><label class="fld"><span class="lab"><b>域名</b></span><input type="text"/></label></div>
+      </div>
+
+      <div id="box_laoudo" class="mailbox">
+        <div class="row">
+          <label class="fld"><span class="lab"><b>Auth</b></span><input type="password"/></label>
+          <label class="fld"><span class="lab"><b>邮箱</b></span><input type="text"/></label>
+          <label class="fld"><span class="lab"><b>账号 ID</b></span><input type="text"/></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOG PANEL -->
+  <div class="panel reveal d6">
+    <div class="phead">
+      <span class="tag">C·01</span>
+      <h2>运行日志</h2>
+    </div>
+    <div class="pbody logwrap" style="padding:0">
+      <div class="log" id="logbox"><span class="dim">[</span><span class="ts">22:51:04</span><span class="dim">]</span> <span class="rst">==</span> 第 4/10 轮开始 · 节点 日本-东京-01
+<span class="dim">[</span><span class="ts">22:51:05</span><span class="dim">]</span> <span class="dim">[*]</span> proxy=http://127.0.0.1:7897 engine=Chromium 有头 round_timeout=300s
+<span class="dim">[</span><span class="ts">22:51:06</span><span class="dim">]</span> <span class="dim">[*]</span> 邮箱适配器: cfworker
+<span class="dim">[</span><span class="ts">22:51:07</span><span class="dim">]</span> <span class="dim">[*]</span> 已申请邮箱: user@example.com（源=cfworker）
+<span class="dim">[</span><span class="ts">22:51:08</span><span class="dim">]</span> <span class="dim">[*]</span> 发码前收件箱已有 2 封邮件，将忽略旧信
+<span class="dim">[</span><span class="ts">22:51:32</span><span class="dim">]</span> <span class="ok">[✓]</span> 验证码: X9K-2M4
+<span class="dim">[</span><span class="ts">22:52:10</span><span class="dim">]</span> <span class="ok">[✓]</span> 注册成功 → accounts_20260721_225210.txt
+<span class="dim">[</span><span class="ts">22:52:11</span><span class="dim">]</span> <span class="dim">[*]</span> 入队 CPA 转换: user@example.com
+<span class="dim">[</span><span class="ts">22:52:40</span><span class="dim">]</span> <span class="ok">[✓]</span> CPA 转换成功 (auth_kind=oauth)
+<span class="dim">[</span><span class="ts">22:52:41</span><span class="dim">]</span> <span class="warn">[!]</span> 上游 403 对话权限被拒（号本身无 Build 对话权限）
+<span class="dim">[</span><span class="ts">22:53:00</span><span class="dim">]</span> <span class="rst">==</span> 等待下一轮…</div>
+    </div>
+  </div>
+
+  <!-- FILE TABLE -->
+  <div class="panel reveal d7">
+    <div class="toolbar">
+      <span class="ttl">账号文件</span>
+      <button class="btn sm ghost" onclick="toast('全选')">全选</button>
+      <button class="btn sm ghost" onclick="toast('取消全选')">取消全选</button>
+      <button class="btn sm stop" onclick="toast('删除选中')">删除选中</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:44px">☑</th>
+          <th>文件名</th>
+          <th style="width:90px">数量</th>
+          <th style="width:160px">修改时间</th>
+          <th style="width:170px">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><input type="checkbox" class="chk-file"/></td>
+          <td class="mono">accounts_20260721_225210.txt</td>
+          <td><span class="pill">3</span></td>
+          <td class="td-time">22:52:10</td>
+          <td class="td-act"><button class="btn sm ghost">预览</button><button class="btn sm go">下载</button></td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" class="chk-file"/></td>
+          <td class="mono">accounts_20260721_223055.txt</td>
+          <td><span class="pill">5</span></td>
+          <td class="td-time">22:30:55</td>
+          <td class="td-act"><button class="btn sm ghost">预览</button><button class="btn sm go">下载</button></td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" class="chk-file"/></td>
+          <td class="mono">accounts_20260721_220812.txt</td>
+          <td><span class="pill">2</span></td>
+          <td class="td-time">22:08:12</td>
+          <td class="td-act"><button class="btn sm ghost">预览</button><button class="btn sm go">下载</button></td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" class="chk-file"/></td>
+          <td class="mono">accounts_20260721_214501.txt</td>
+          <td><span class="pill">8</span></td>
+          <td class="td-time">21:45:01</td>
+          <td class="td-act"><button class="btn sm ghost">预览</button><button class="btn sm go">下载</button></td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" class="chk-file"/></td>
+          <td class="mono">accounts_20260720_184433.txt</td>
+          <td><span class="pill">12</span></td>
+          <td class="td-time">2026-07-20 18:44</td>
+          <td class="td-act"><button class="btn sm ghost">预览</button><button class="btn sm go">下载</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="stamp">
+    <span>GROK 注册控制台 · MIT 许可证</span>
+    <span class="seal">已检验 · v1.4.0</span>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+function toast(m){const t=document.getElementById('toast');t.textContent='> '+m;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('show'),2000)}
+function onEmailProviderChange(){
+  const p=document.getElementById('email_provider').value||'cfworker';
+  document.querySelectorAll('.mailbox').forEach(el=>el.classList.remove('show'));
+  const box=document.getElementById('box_'+p);
+  if(box) box.classList.add('show');
+}
+</script>
+</body>
+</html>
