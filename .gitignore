@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime data
+data/
+console/
+sub/
+txt/
+backups/
+*.log
+*.db
+*.sqlite*
+*.lock
+
+# Secrets and local config
+.env
+.env.*
+config.json
+token.json
+*token*
+*cookie*
+*session*
+*credential*
+
+# Generated account exports
+accounts_*.txt
+accounts_protocol_*.txt
+sso_*.txt
+sso_protocol_*.txt
+
+# Local backups
+*.bak
+*.bak*
+*.before-*

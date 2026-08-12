@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="Account pool screenshot mockup">
+  <rect width="1280" height="720" rx="28" fill="#f5fbff"/>
+  <rect x="48" y="42" width="1184" height="86" rx="20" fill="#fff" stroke="#c5e9ff"/>
+  <text x="78" y="94" fill="#17324d" font-family="Segoe UI, sans-serif" font-size="28" font-weight="800">账号池</text>
+  <rect x="48" y="158" width="1184" height="68" rx="18" fill="#fff" stroke="#c5e9ff"/>
+  <rect x="78" y="174" width="520" height="36" rx="12" fill="#f6fbff" stroke="#c5e9ff"/>
+  <text x="100" y="198" fill="#7897ae" font-family="Segoe UI, sans-serif" font-size="14">搜索 email / 来源文件</text>
+  <rect x="632" y="174" width="126" height="36" rx="12" fill="#f6fbff" stroke="#c5e9ff"/><text x="660" y="198" fill="#17324d" font-family="Segoe UI, sans-serif" font-size="14">全部状态</text>
+  <rect x="772" y="174" width="150" height="36" rx="12" fill="#f6fbff" stroke="#c5e9ff"/><text x="800" y="198" fill="#17324d" font-family="Segoe UI, sans-serif" font-size="14">全部账户类型</text>
+  <rect x="1058" y="174" width="74" height="36" rx="12" fill="#36b5ff"/><text x="1082" y="198" fill="#fff" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">刷新</text>
+  <rect x="1144" y="174" width="62" height="36" rx="12" fill="#fff" stroke="#c5e9ff"/><text x="1164" y="198" fill="#17324d" font-family="Segoe UI, sans-serif" font-size="14">导出</text>
+  <rect x="48" y="258" width="1184" height="390" rx="22" fill="#fff" stroke="#c5e9ff"/>
+  <rect x="48" y="258" width="1184" height="54" rx="22" fill="#ecf8ff"/>
+  <g font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#6b89a1">
+    <text x="96" y="292">邮箱</text><text x="360" y="292">类型</text><text x="520" y="292">注册时间</text><text x="704" y="292">状态</text><text x="844" y="292">出库</text><text x="966" y="292">转换/推送</text><text x="1134" y="292">操作</text>
+  </g>
+  <g font-family="Segoe UI, sans-serif" font-size="14">
+    <g transform="translate(0,332)">
+      <text x="96" y="0" fill="#17324d">user001@example.com</text><rect x="360" y="-18" width="74" height="28" rx="14" fill="#e7f5ff"/><text x="378" y="0" fill="#2877f0">协议</text><text x="520" y="0" fill="#6b89a1">2026-08-13 10:15</text><rect x="704" y="-18" width="70" height="28" rx="14" fill="#d8f8ec"/><text x="724" y="0" fill="#087f5b">成功</text><rect x="844" y="-18" width="74" height="28" rx="14" fill="#e7f1ff"/><text x="862" y="0" fill="#2877f0">未出库</text><text x="966" y="0" fill="#2877f0">CPA 已转 · 未推送</text>
+    </g>
+    <g transform="translate(0,392)">
+      <text x="96" y="0" fill="#17324d">user002@example.com</text><rect x="360" y="-18" width="74" height="28" rx="14" fill="#e7f5ff"/><text x="378" y="0" fill="#2877f0">协议</text><text x="520" y="0" fill="#6b89a1">2026-08-13 10:16</text><rect x="704" y="-18" width="70" height="28" rx="14" fill="#ffe3e3"/><text x="724" y="0" fill="#e03131">失败</text><rect x="844" y="-18" width="74" height="28" rx="14" fill="#fff3bf"/><text x="862" y="0" fill="#d9480f">未出库</text><text x="966" y="0" fill="#d9480f">CPA 未转 · 未推送</text>
+    </g>
+    <g transform="translate(0,452)">
+      <text x="96" y="0" fill="#17324d">user003@example.com</text><rect x="360" y="-18" width="94" height="28" rx="14" fill="#eef2ff"/><text x="378" y="0" fill="#5f3dc4">浏览器</text><text x="520" y="0" fill="#6b89a1">2026-08-13 10:18</text><rect x="704" y="-18" width="70" height="28" rx="14" fill="#d8f8ec"/><text x="724" y="0" fill="#087f5b">成功</text><rect x="844" y="-18" width="74" height="28" rx="14" fill="#d8f8ec"/><text x="862" y="0" fill="#087f5b">已出库</text><text x="966" y="0" fill="#087f5b">CPA 已转 · 已推送</text>
+    </g>
+  </g>
+  <line x1="78" y1="360" x2="1204" y2="360" stroke="#d7edf9"/>
+  <line x1="78" y1="420" x2="1204" y2="420" stroke="#d7edf9"/>
+  <line x1="78" y1="480" x2="1204" y2="480" stroke="#d7edf9"/>
+</svg>

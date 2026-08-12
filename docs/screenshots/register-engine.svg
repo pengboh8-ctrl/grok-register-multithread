@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="Register engine screenshot mockup">
+  <rect width="1280" height="720" rx="28" fill="#f4fbff"/>
+  <rect x="48" y="40" width="1184" height="108" rx="22" fill="#ffffff" stroke="#c5e9ff"/>
+  <text x="78" y="88" fill="#17324d" font-family="Segoe UI, sans-serif" font-size="28" font-weight="800">注册引擎</text>
+  <text x="78" y="118" fill="#6889a5" font-family="Consolas, monospace" font-size="13">rounds · concurrency · protocol/browser path · live log</text>
+  <g font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">
+    <rect x="894" y="70" width="122" height="46" rx="14" fill="#36b5ff"/><text x="922" y="99" fill="#fff">开始注册</text>
+    <rect x="1030" y="70" width="86" height="46" rx="14" fill="#15233a"/><text x="1058" y="99" fill="#fff">停止</text>
+    <rect x="1130" y="70" width="74" height="46" rx="14" fill="#fff" stroke="#c5e9ff"/><text x="1152" y="99" fill="#17324d">保存</text>
+  </g>
+  <rect x="48" y="180" width="1184" height="190" rx="22" fill="#fff" stroke="#c5e9ff"/>
+  <g font-family="Segoe UI, sans-serif">
+    <text x="82" y="222" fill="#17324d" font-size="18" font-weight="800">任务参数</text>
+    <text x="82" y="264" fill="#6889a5" font-size="13">轮数</text>
+    <rect x="82" y="278" width="180" height="48" rx="12" fill="#f6fbff" stroke="#c5e9ff"/><text x="104" y="309" fill="#17324d" font-size="16">20</text>
+    <text x="296" y="264" fill="#6889a5" font-size="13">并发</text>
+    <rect x="296" y="278" width="180" height="48" rx="12" fill="#f6fbff" stroke="#c5e9ff"/><text x="318" y="309" fill="#17324d" font-size="16">8</text>
+    <text x="510" y="264" fill="#6889a5" font-size="13">注册路径</text>
+    <rect x="510" y="278" width="250" height="48" rx="12" fill="#f6fbff" stroke="#c5e9ff"/><text x="532" y="309" fill="#17324d" font-size="16">Protocol Path</text>
+    <text x="794" y="264" fill="#6889a5" font-size="13">转换策略</text>
+    <rect x="794" y="278" width="300" height="48" rx="12" fill="#f6fbff" stroke="#c5e9ff"/><text x="816" y="309" fill="#17324d" font-size="16">Register then convert</text>
+  </g>
+  <rect x="48" y="404" width="1184" height="246" rx="22" fill="#101820"/>
+  <text x="82" y="444" fill="#dff6ff" font-family="Segoe UI, sans-serif" font-size="18" font-weight="800">运行日志</text>
+  <g font-family="Consolas, monospace" font-size="15">
+    <text x="82" y="486" fill="#8fdcff">[10:02:11]</text><text x="176" y="486" fill="#e6edf3"> 初始化任务: rounds=20 concurrency=8</text>
+    <text x="82" y="522" fill="#8fdcff">[10:02:14]</text><text x="176" y="522" fill="#8ee6b8"> 邮箱检测通过: user@example.com</text>
+    <text x="82" y="558" fill="#8fdcff">[10:02:28]</text><text x="176" y="558" fill="#e6edf3"> 注册成功，进入转换队列</text>
+    <text x="82" y="594" fill="#8fdcff">[10:02:35]</text><text x="176" y="594" fill="#8ee6b8"> 转换完成，等待导出/推送</text>
+  </g>
+</svg>

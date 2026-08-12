@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="System settings screenshot mockup">
+  <rect width="1280" height="720" rx="28" fill="#f4fbff"/>
+  <text x="58" y="76" fill="#17324d" font-family="Segoe UI, sans-serif" font-size="30" font-weight="800">系统设置</text>
+  <text x="58" y="104" fill="#6f8ba4" font-family="Consolas, monospace" font-size="13">proxy · mail · captcha · push target</text>
+  <g fill="#fff" stroke="#c5e9ff">
+    <rect x="58" y="142" width="560" height="206" rx="22"/>
+    <rect x="662" y="142" width="560" height="206" rx="22"/>
+    <rect x="58" y="386" width="560" height="206" rx="22"/>
+    <rect x="662" y="386" width="560" height="206" rx="22"/>
+  </g>
+  <g font-family="Segoe UI, sans-serif">
+    <text x="90" y="184" fill="#17324d" font-size="19" font-weight="800">Clash / mihomo</text>
+    <text x="90" y="222" fill="#6f8ba4" font-size="13">订阅链接</text>
+    <rect x="90" y="236" width="474" height="40" rx="12" fill="#f6fbff" stroke="#c5e9ff"/>
+    <text x="112" y="262" fill="#9ab0c0" font-family="Consolas, monospace" font-size="13">https://example.com/proxy-subscription.yaml</text>
+    <text x="90" y="306" fill="#2877f0" font-size="13">支持节点刷新、延迟检测、出口探测和节点切换</text>
+    <text x="694" y="184" fill="#17324d" font-size="19" font-weight="800">邮箱来源</text>
+    <text x="694" y="222" fill="#6f8ba4" font-size="13">Provider</text>
+    <rect x="694" y="236" width="210" height="40" rx="12" fill="#f6fbff" stroke="#c5e9ff"/>
+    <text x="716" y="262" fill="#17324d" font-size="14">Microsoft OAuth</text>
+    <text x="694" y="306" fill="#2877f0" font-size="13">支持检测、取件、验证码提取和邮箱池管理</text>
+    <text x="90" y="428" fill="#17324d" font-size="19" font-weight="800">验证码服务</text>
+    <text x="90" y="466" fill="#6f8ba4" font-size="13">Client Key</text>
+    <rect x="90" y="480" width="474" height="40" rx="12" fill="#f6fbff" stroke="#c5e9ff"/>
+    <text x="112" y="506" fill="#9ab0c0" font-family="Consolas, monospace" font-size="13">REPLACE_ME</text>
+    <text x="90" y="552" fill="#2877f0" font-size="13">真实 key 仅写入本地 config.json，不进入仓库</text>
+    <text x="694" y="428" fill="#17324d" font-size="19" font-weight="800">转换推送</text>
+    <text x="694" y="466" fill="#6f8ba4" font-size="13">Target URL</text>
+    <rect x="694" y="480" width="474" height="40" rx="12" fill="#f6fbff" stroke="#c5e9ff"/>
+    <text x="716" y="506" fill="#9ab0c0" font-family="Consolas, monospace" font-size="13">https://example.com</text>
+    <text x="694" y="552" fill="#2877f0" font-size="13">注册成功后可转换并推送到目标系统</text>
+  </g>
+</svg>
